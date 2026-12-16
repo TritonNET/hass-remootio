@@ -6,6 +6,12 @@ DOMAIN = "remootio"
 # Timeout used in methods of remootio.utils
 REMOOTIO_TIMEOUT = 60
 
+# Timeout used when terminating a client; the library holds its lock through login waits
+REMOOTIO_TERMINATE_TIMEOUT = 75
+
+# Socket connect and read timeout of the aiohttp session used by the client
+REMOOTIO_SOCKET_TIMEOUT = 30
+
 # Deleay used in methods of remootio.utils
 REMOOTIO_DELAY = 0.5
 
@@ -24,3 +30,6 @@ ATTR_SERIAL_NUMBER = CONF_SERIAL_NUMBER
 
 # Key for the dictionary entry which holds the instance of aioremootio.RemootioClient to connect to the Remootio device using the Remootio Websocket API
 REMOOTIO_CLIENT = "remootio_client"
+
+# Key for the aiohttp session used by the RemootioClient in hass.data
+REMOOTIO_SESSION = "remootio_session"

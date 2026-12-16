@@ -32,7 +32,7 @@ from .const import (
     CONF_TITLE,
     DOMAIN,
 )
-from .exceptions import UnsupportedRemootioDeviceError
+from .exceptions import RemootioNotConnectedError, UnsupportedRemootioDeviceError
 from .utils import get_serial_number
 
 _LOGGER = logging.getLogger(__name__)
@@ -130,7 +130,11 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         errors[str(error.path[0])] = f"{error.path[0]}_required"
                     else:
                         errors[str(error.path[0])] = f"{error.path[0]}_invalid"
-            except RemootioClientConnectionEstablishmentError:
+            except (
+                RemootioClientConnectionEstablishmentError,
+                RemootioNotConnectedError,
+                TimeoutError,
+            ):
                 _LOGGER.error("Can't connect to Remootio device")
                 errors["base"] = "cannot_connect"
             except RemootioClientAuthenticationError:
